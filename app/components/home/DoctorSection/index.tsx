@@ -44,7 +44,7 @@ export function DoctorSection() {
           <span>
             <span className="green-dot"></span>Available Today
           </span>
-          <img src="/assets/meet_doctor.jpg" alt="Dr. Amit N Solanki beside eye examination equipment" />
+          <img src="/assets/meet_doctor.webp" srcSet="/assets/meet_doctor-600.webp 600w, /assets/meet_doctor.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" width={1200} height={1800} alt="Dr. Amit N Solanki beside eye examination equipment" />
           <small>Director — Shanti EyeTech Eye Care &amp; Laser Hospital</small>
         </div>
         <div className="doctor-copy">

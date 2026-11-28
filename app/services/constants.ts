@@ -179,7 +179,7 @@ const cataractContent: ServicePageContent = {
     title: "Restore Clear Vision.",
     accent: "Rediscover Everyday Life.",
     text: "Cataract surgery in Indore at Shanti Eye Tech is aimed at helping restore your vision, supporting greater independence and clarity in everyday life.",
-    image: "/assets/cataract/cataract-banner.png",
+    image: "/assets/cataract/cataract-banner.webp",
     metrics: [
       { value: "Detailed Assessment", label: "Pre-Operative Biometry" },
       { value: "Modern Phaco", label: "Micro-Incision Surgery" },
@@ -236,7 +236,7 @@ const cataractContent: ServicePageContent = {
     options: [
       { image: "/assets/cataract/monofocal.jpeg", title: "Standard Monofocal", tag: "SINGLE FOCUS LENS", text: "Designed to provide clear vision at one distance (usually far). Reading glasses may still be needed for close work.", bullets: ["Clear distance vision", "Insurance coverage varies", "Proven reliability"] },
       { image: "/assets/cataract/multifocal.jpeg", title: "Premium Multifocal", tag: "MULTIPLE FOCUS LENS", text: "Designed to support vision at multiple distances - near, intermediate, and far - and may reduce dependence on glasses.", bullets: ["Multiple focal points", "May reduce glasses dependency", "Enhanced lifestyle"] },
-      { image: "/assets/cataract/edof-options.png", title: "EDOF IOL", tag: "EXTENDED DEPTH OF FOCUS", text: "Designed to provide a continuous range of vision from distance to intermediate; night-vision effects such as glare may vary between patients.", bullets: ["Distance to intermediate vision", "Night-vision effects vary", "Natural visual continuity"] },
+      { image: "/assets/cataract/edof-options.webp", title: "EDOF IOL", tag: "EXTENDED DEPTH OF FOCUS", text: "Designed to provide a continuous range of vision from distance to intermediate; night-vision effects such as glare may vary between patients.", bullets: ["Distance to intermediate vision", "Night-vision effects vary", "Natural visual continuity"] },
       { image: "/assets/cataract/toric.jpeg", title: "Toric Lens", tag: "ASTIGMATISM CORRECTION", text: "Specially designed to help correct astigmatism and support clear distance vision in one procedure; outcomes vary by individual.", bullets: ["Designed to correct astigmatism", "May improve clarity", "Single procedure"] },
     ],
   },

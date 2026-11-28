@@ -22,7 +22,7 @@ const facilities = [
 
 export function AboutFacilities() {
   return (
-    <section className={`section facilities-section ${styles.facilitiesSection}`}>
+    <section id="facilities" className={`section facilities-section ${styles.facilitiesSection}`}>
       <div className="shell">
         <SectionHeading
           eyebrow="OUR FACILITIES"

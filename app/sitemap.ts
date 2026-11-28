@@ -25,7 +25,6 @@ const staticRoutes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
     url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
     changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
     priority: path === "" ? 1 : 0.7,
   }));
@@ -35,7 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const blog of items) {
       entries.push({
         url: `${BASE_URL}/blogs/${blog.slug}`,
-        lastModified: blog.updated_at ? new Date(blog.updated_at) : new Date(),
+        ...(blog.updated_at && Number.isFinite(Date.parse(blog.updated_at))
+          ? { lastModified: new Date(blog.updated_at) }
+          : {}),
         changeFrequency: "monthly" as const,
         priority: 0.6,
       });

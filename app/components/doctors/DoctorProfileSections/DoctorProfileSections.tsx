@@ -138,7 +138,7 @@ export function DoctorProfileSections() {
       <section className={`${styles.section} ${styles.aboutSection}`} id="doctor-profile" aria-labelledby="meet-doctor-title">
         <div className={`shell ${styles.aboutGrid}`}>
           <div className={styles.portrait}>
-            <img src="/assets/meet_doctor.jpg" alt="Dr. Amit N. Solanki at Shanti Eye Tech" />
+            <img src="/assets/meet_doctor.webp" srcSet="/assets/meet_doctor-600.webp 600w, /assets/meet_doctor.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" decoding="async" width={1200} height={1800} alt="Dr. Amit N. Solanki at Shanti Eye Tech" />
           </div>
           <div className={styles.aboutCopy}>
             <Eyebrow>ABOUT THE DOCTOR</Eyebrow>

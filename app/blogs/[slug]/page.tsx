@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const imageUrl = resolveBlogImageUrl(blog.featured_media, "hero") ?? undefined;
 
   return {
-    title,
+    // Keep complete CMS titles intact and append the shared brand only when absent.
+    title: /Shanti\s*Eye\s*Tech/i.test(title) ? { absolute: title } : title,
     description,
     alternates: { canonical: version.canonical_url || url },
     openGraph: {
