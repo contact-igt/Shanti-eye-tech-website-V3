@@ -69,12 +69,17 @@ export function HeroBanner() {
       </div>
       <div className="hero-image">
         <img
-          src="/assets/solsanki_bg.png"
+          src="/assets/solsanki_bg.webp"
+          srcSet="/assets/solsanki_bg-600.webp 600w, /assets/solsanki_bg.webp 1200w"
+          sizes="(max-width: 700px) 100vw, 50vw"
           alt=""
           className="hero-doctor-bg"
         />
         <img
-          src="/assets/solanski.png"
+          src="/assets/solanski.webp"
+          srcSet="/assets/solanski-600.webp 600w, /assets/solanski.webp 1200w"
+          sizes="(max-width: 700px) 100vw, 50vw"
+          fetchPriority="high"
           alt="Dr. Solanki Specialist"
           className="hero-doctor-img"
         />

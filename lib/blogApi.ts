@@ -2,6 +2,16 @@ const BLOG_API_BASE_URL = (
   process.env.NEXT_PUBLIC_BLOG_API_BASE_URL || "http://localhost:5000"
 ).replace(/\/+$/, "");
 const BLOG_API_PREFIX = BLOG_API_BASE_URL.endsWith("/api/v1") ? "" : "/api/v1";
+const BLOG_CLIENT_PUBLIC_ID = process.env.NEXT_PUBLIC_BLOG_CLIENT_PUBLIC_ID;
+
+/** Build a public API URL that is always scoped to this website's client. */
+export function publicBlogApiUrl(path: string): string {
+  if (!BLOG_CLIENT_PUBLIC_ID) {
+    throw new BlogApiError("The blog client public ID is not configured.");
+  }
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${BLOG_API_BASE_URL}${BLOG_API_PREFIX}/public/clients/${encodeURIComponent(BLOG_CLIENT_PUBLIC_ID)}${normalizedPath}`;
+}
 
 export interface BlogMediaAsset {
   id: string;
@@ -241,7 +251,7 @@ async function fetchBlogApi<T>(path: string, timeoutMs = 10000): Promise<T> {
   let response: Response;
 
   try {
-    response = await fetch(`${BLOG_API_BASE_URL}${BLOG_API_PREFIX}${path}`, {
+    response = await fetch(publicBlogApiUrl(path), {
       headers: { Accept: "application/json" },
       signal: controller.signal,
     });
@@ -270,11 +280,11 @@ export async function listPublishedBlogs(options: { page?: number; limit?: numbe
   params.set("limit", String(options.limit ?? 12));
   if (options.search) params.set("search", options.search);
 
-  return fetchBlogApi<BlogListResult>(`/public/blogs?${params.toString()}`);
+  return fetchBlogApi<BlogListResult>(`/blogs?${params.toString()}`);
 }
 
 export async function getBlogBySlug(slug: string): Promise<PublicBlogSummary> {
-  return fetchBlogApi<PublicBlogSummary>(`/public/blogs/${encodeURIComponent(slug)}`);
+  return fetchBlogApi<PublicBlogSummary>(`/blogs/${encodeURIComponent(slug)}`);
 }
 
 function resolveMediaVariants(media: BlogMediaAsset): Record<string, { url: string; width?: number; height?: number }> {
@@ -305,7 +315,7 @@ export interface BlogApiResponse<T = unknown> {
 
 export async function submitBlogFeedback(slug: string, responseValue: "yes" | "no"): Promise<BlogApiResponse> {
   try {
-    const res = await fetch(`${BLOG_API_BASE_URL}${BLOG_API_PREFIX}/public/blogs/${encodeURIComponent(slug)}/feedback`, {
+    const res = await fetch(publicBlogApiUrl(`/blogs/${encodeURIComponent(slug)}/feedback`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ response: responseValue }),
@@ -330,7 +340,7 @@ export async function subscribeToNewsletter(payload: {
   source?: string;
 }): Promise<BlogApiResponse> {
   try {
-    const res = await fetch(`${BLOG_API_BASE_URL}${BLOG_API_PREFIX}/public/newsletter/subscribe`, {
+    const res = await fetch(publicBlogApiUrl("/newsletter/subscribe"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

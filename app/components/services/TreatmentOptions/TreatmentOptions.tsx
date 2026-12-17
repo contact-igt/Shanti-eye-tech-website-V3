@@ -55,7 +55,7 @@ export function TreatmentOptions({ content, kind }: { content: TreatmentOptionsC
           {content.options.map((option, idx) => (
             <article className={styles.card} key={option.title}>
               <div className={styles.imageWrap}>
-                <img src={option.image} alt={option.title} />
+                <img src={option.image} alt={option.title} loading="lazy" decoding="async" />
               </div>
               <div className={styles.body}>
                 <div className={styles.topRow}>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { notFound } from "next/navigation";
 import { BlogGrid } from "../components/blogs/BlogGrid/BlogGrid";
 import { BlogPagination } from "../components/blogs/BlogPagination/BlogPagination";
 import { SectionHeading } from "../components/services/common/SectionHeading/SectionHeading";
@@ -9,17 +11,30 @@ import styles from "./styles.module.css";
 
 const PAGE_SIZE = 9;
 
-async function loadBlogs(page: number, search?: string): Promise<{ result: BlogListResult | null; error: string | null }> {
+const loadBlogs = cache(async (page: number, search?: string): Promise<{ result: BlogListResult | null; error: string | null }> => {
   try {
     const result = await listPublishedBlogs({ page, limit: PAGE_SIZE, search });
     return { result, error: null };
   } catch {
     return { result: null, error: "We could not load blog posts right now. Please check back shortly." };
   }
+});
+
+type BlogSearchParams = { page?: string | string[]; search?: string | string[] };
+
+async function resolveListing(params: BlogSearchParams) {
+  const search = typeof params.search === "string" ? params.search.trim() : "";
+  const validPage = params.page === undefined || (typeof params.page === "string" && /^[1-9]\d*$/.test(params.page) && Number.isSafeInteger(Number(params.page)));
+  if (!validPage && !search) notFound();
+  const page = validPage && params.page !== undefined ? Number(params.page) : 1;
+  const first = await loadBlogs(1, search || undefined);
+  if (!search && first.result && page > Math.max(1, first.result.pagination.total_pages)) notFound();
+  const current = page === 1 ? first : await loadBlogs(page, search || undefined);
+  return { page, search, current, overall: search ? await loadBlogs(1) : first };
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { result, error } = await loadBlogs(1);
+export async function generateMetadata({ searchParams }: { searchParams: Promise<BlogSearchParams> }): Promise<Metadata> {
+  const { page, overall: { result, error } } = await resolveListing(await searchParams);
   const articlesAvailable = !error && !!result && result.pagination.total_items > 0;
 
   return {
@@ -28,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: "Eye-care guidance, treatment explainers and vision-health updates from Shanti Eye Tech in Indore.",
     alternates: {
-      canonical: "https://www.shantieyetech.com/blogs",
+      canonical: "https://www.shantieyetech.com/blogs" + (page > 1 ? "?page=" + page : ""),
     },
     // The feed has no live articles yet (or the article service is unreachable) —
     // keep this page out of search results until it has something to show.
@@ -39,16 +54,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; search?: string }>;
+  searchParams: Promise<BlogSearchParams>;
 }) {
-  const params = await searchParams;
-  const requestedPage = Number(params.page) > 0 ? Number(params.page) : 1;
-  const search = typeof params.search === "string" ? params.search.trim() : "";
-  const { result, error } = await loadBlogs(requestedPage, search || undefined);
-
-  // "Articles available" must reflect the whole feed, not just this search —
-  // a query with zero matches shouldn't hide search or show the "coming soon" copy.
-  const overall = search ? await loadBlogs(1) : { result, error };
+  const { search, current: { result, error }, overall } = await resolveListing(await searchParams);
   const articlesAvailable = !overall.error && !!overall.result && overall.result.pagination.total_items > 0;
 
   return (
