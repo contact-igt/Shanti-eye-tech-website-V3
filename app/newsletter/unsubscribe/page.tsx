@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { Header, Footer } from "@/app/site-components";
+import { publicBlogApiUrl } from "@/lib/blogApi";
 
 function UnsubscribeNewsletterContent() {
   const searchParams = useSearchParams();
@@ -22,9 +23,7 @@ function UnsubscribeNewsletterContent() {
 
     async function doUnsubscribe() {
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_BLOG_API_BASE_URL || "http://localhost:5000";
-        const prefix = baseUrl.endsWith("/api/v1") ? "" : "/api/v1";
-        const res = await fetch(`${baseUrl}${prefix}/public/newsletter/unsubscribe`, {
+        const res = await fetch(publicBlogApiUrl("/newsletter/unsubscribe"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token }),
