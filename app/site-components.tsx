@@ -405,6 +405,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Shanti Eye Tech. All rights reserved.</span>
+          <span className="footer-credit">Powered by Invictus Global Tech Pvt Ltd</span>
           <div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms-conditions">Terms &amp; Conditions</Link><Link href="/cookie-policy">Cookie Policy</Link></div>
         </div>
       </div>
